@@ -270,6 +270,7 @@ Nenhuma instalação nova, nenhum serviço pago, nenhuma cobrança.
 ## 12. Publicação no GitHub
 
 - **Repositório público:** https://github.com/cas7even/JOCAST
+- **Primeiro commit:** `3927ceb` na branch `master` (21 arquivos, 6.663 linhas).
 - **GitHub CLI:** 2.106.1, instalado via `winget` com autorização explícita; login OAuth feito pelo usuário na conta `cas7even`.
 - **O que foi publicado:** código-fonte, interface, scripts de teste, README e este relatório.
 - **O que ficou fora:** `.env`, `data/`, banco, uploads, áudios, logs e screenshots de layout — todos no `.gitignore`.
