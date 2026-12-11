@@ -1,0 +1,17 @@
+{
+  "name": "jocast",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "JOCAST — assistente pessoal de inteligência comercial",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "check": "node scripts/check.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "layout": "node scripts/layout.mjs"
+  }
+}

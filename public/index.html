@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050308" />
+  <title>JOCAST — Inteligência Comercial</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050308'/%3E%3Cpath d='M8 32c10-11 22-11 24 0 2-11 14-11 24 0-10 11-22 11-24 0-2 11-14 11-24 0Z' fill='%238b5cf6'/%3E%3C/svg%3E" />
+</head>
+<body class="state-inactive">
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora-a"></span>
+    <span class="aurora-b"></span>
+    <span class="aurora-c"></span>
+    <div class="grid-fade"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 64 32" class="brand-eye" aria-hidden="true">
+        <path d="M2 16C9 8 18 8 21 16c3-8 12-8 19 0-7 8-16 8-19 0-3 8-12 8-19 0Z" fill="none" stroke="url(#brandGrad)" stroke-width="2"/>
+        <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="64" y2="0"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+      </svg>
+      <span class="brand-name">JOCAST</span>
+    </div>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <button class="nav-btn active" data-page="panel">Painel</button>
+      <button class="nav-btn" data-page="analysis">Análise</button>
+      <button class="nav-btn" data-page="commercial">Comercial</button>
+      <button class="nav-btn" data-page="notes">Notas</button>
+    </nav>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="memoryBtn" title="Memória de longo prazo" aria-label="Memória">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5A3.5 3.5 0 0 0 5.5 8 3 3 0 0 0 4 13.6 3.2 3.2 0 0 0 7 19h2V4.5Zm6 0A3.5 3.5 0 0 1 18.5 8 3 3 0 0 1 20 13.6 3.2 3.2 0 0 1 17 19h-2V4.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 3v18" stroke="currentColor" stroke-width="1.2" opacity=".5"/></svg>
+      </button>
+      <button class="icon-btn" id="voiceToggle" aria-pressed="true" title="Respostas faladas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="keysBtn" title="Configurar chaves">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M11.4 12H21m-3.2 0v3m-3-3v2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="profileBtn" title="Perfil do negócio" aria-label="Perfil do negócio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c1.2-3.4 3.8-5.1 7-5.1s5.8 1.7 7 5.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="provider-bar" id="providerBar" hidden>
+    <span class="dot warn"></span>
+    <span id="providerBarText">Nenhum provedor configurado.</span>
+    <button class="mini-btn" id="openKeys">Configurar</button>
+  </div>
+
+  <main>
+    <!-- ============ PAINEL ============ -->
+    <section class="page active" id="page-panel">
+      <aside class="glass goals-panel" aria-label="Metas em tempo real">
+        <div class="panel-head">
+          <span class="panel-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13m5 7V9m5 11V5m5 15V11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </span>
+          <h2>Metas em Tempo Real</h2>
+          <button class="mini-btn" id="addGoalBtn" title="Nova meta">+</button>
+        </div>
+        <div class="spark-wrap">
+          <svg class="spark" id="goalSpark" viewBox="0 0 440 130" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#a855f7" stop-opacity=".42"/>
+                <stop offset=".7" stop-color="#7c3aed" stop-opacity=".10"/>
+                <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="sparkLine" x1="0" y1="0" x2="1" y2="0">
+                <stop stop-color="#6d28d9"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#e9d5ff"/>
+              </linearGradient>
+              <filter id="sparkGlow" x="-20%" y="-60%" width="140%" height="240%">
+                <feGaussianBlur stdDeviation="4" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path id="sparkArea" d="M0 130 L0 130 L440 130 Z" fill="url(#sparkFill)"/>
+            <path id="sparkPath" d="M0 130 L440 130" fill="none" stroke="url(#sparkLine)" stroke-width="2.2" filter="url(#sparkGlow)"/>
+            <g id="sparkDots"></g>
+          </svg>
+          <p class="spark-empty" id="sparkEmpty">sem metas ainda — toque em +</p>
+        </div>
+        <div class="goal-hero">
+          <span class="goal-percent" id="goalPercent">0<span>%</span></span>
+          <span class="goal-delta" id="goalDelta"></span>
+        </div>
+        <div class="goal-caption-row">
+          <span class="goal-caption">média das metas</span>
+          <button class="link-btn" id="manageGoals" type="button">gerenciar</button>
+        </div>
+      </aside>
+
+      <aside class="glass responses-panel" aria-label="Respostas do assistente">
+        <div class="panel-head">
+          <span class="panel-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.4 3.4c-.7.5-1.6 0-1.6-.8V6.5Z" fill="currentColor"/></svg>
+          </span>
+          <h2>Resposta do Assistente</h2>
+        </div>
+        <div class="responses" id="responses">
+          <div class="empty-state" id="responsesEmpty">
+            <span class="empty-eye">◠ ◡</span>
+            <p>Fale ou escreva. As respostas do JOCAST aparecem aqui.</p>
+          </div>
+        </div>
+        <div class="thinking-row" id="thinkingRow" hidden>
+          <span class="thinking-dots"><i></i><i></i><i></i></span>
+          <span id="thinkingLabel">pensando…</span>
+        </div>
+        <div class="resp-foot">
+          <span class="waveform" id="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <div class="panel-tools">
+            <button class="mini-btn" id="saveChatBtn" title="Salvar conversa no Obsidian">salvar</button>
+            <button class="mini-btn" id="newChatBtn" title="Nova conversa">nova</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="stage">
+        <div class="eyes-wrap" id="eyesWrap" aria-hidden="true">
+          <div class="particles" id="particles"></div>
+          <svg class="eyes" viewBox="0 0 1000 380" role="img" aria-label="Olhos de pantera">
+            <defs>
+              <radialGradient id="eyeFill" cx="50%" cy="52%" r="64%">
+                <stop offset="0" stop-color="#1a0b33"/>
+                <stop offset=".5" stop-color="#0a0518"/>
+                <stop offset="1" stop-color="#030208"/>
+              </radialGradient>
+              <linearGradient id="eyeStroke" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#6d28d9"/>
+                <stop offset=".45" stop-color="#a855f7"/>
+                <stop offset="1" stop-color="#e9d5ff"/>
+              </linearGradient>
+              <radialGradient id="irisGrad" cx="50%" cy="38%" r="62%">
+                <stop offset="0" stop-color="#f5d0fe"/>
+                <stop offset=".18" stop-color="#e9d5ff"/>
+                <stop offset=".38" stop-color="#c084fc"/>
+                <stop offset=".6" stop-color="#a855f7"/>
+                <stop offset=".8" stop-color="#6d28d9"/>
+                <stop offset=".95" stop-color="#2e0a5e"/>
+                <stop offset="1" stop-color="#12031f"/>
+              </radialGradient>
+              <radialGradient id="pupilGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#040109"/>
+                <stop offset=".7" stop-color="#040109"/>
+                <stop offset="1" stop-color="#1a0730"/>
+              </radialGradient>
+              <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="9" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="wideGlow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="26"/>
+              </filter>
+              <filter id="lidBlur" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+              <clipPath id="eyeClipL">
+                <path d="M40 150C170 62 372 96 462 246C350 292 150 252 40 150Z"/>
+              </clipPath>
+              <clipPath id="eyeClipR">
+                <path d="M960 150C830 62 628 96 538 246C650 292 850 252 960 150Z"/>
+              </clipPath>
+            </defs>
+
+            <g class="eye eye-left">
+              <path class="eye-glow" d="M40 150C170 62 372 96 462 246C350 292 150 252 40 150Z" fill="url(#eyeStroke)" filter="url(#wideGlow)" opacity=".26"/>
+              <path class="eye-shape" d="M40 150C170 62 372 96 462 246C350 292 150 252 40 150Z" fill="url(#eyeFill)" stroke="url(#eyeStroke)" stroke-width="1.8"/>
+              <path class="lid-shadow" d="M40 150C170 62 372 96 462 246C350 262 165 236 40 150Z" fill="#020106" opacity=".45" filter="url(#lidBlur)"/>
+              <g clip-path="url(#eyeClipL)">
+                <ellipse class="iris-halo" cx="288" cy="176" rx="86" ry="98" fill="#7c3aed" opacity=".28" filter="url(#softGlow)"/>
+                <ellipse class="iris" cx="288" cy="176" rx="74" ry="88" fill="url(#irisGrad)" opacity=".97"/>
+                <ellipse class="iris-ring" cx="288" cy="176" rx="74" ry="88" fill="none" stroke="#e9d5ff" stroke-opacity=".20" stroke-width="1.2"/>
+                <ellipse class="iris-blue" cx="288" cy="176" rx="62" ry="76" fill="none" stroke="#60a5fa" stroke-opacity=".16" stroke-width="2"/>
+                <ellipse class="iris-inner" cx="288" cy="176" rx="50" ry="62" fill="none" stroke="#2e0a5e" stroke-opacity=".58" stroke-width="7"/>
+                <ellipse class="pupil" cx="288" cy="176" rx="12" ry="62" fill="url(#pupilGrad)"/>
+                <ellipse class="pupil-core" cx="288" cy="174" rx="5.5" ry="50" fill="#000"/>
+                <ellipse class="glint" cx="268" cy="142" rx="10" ry="5.5" fill="#faf5ff" opacity=".78"/>
+                <ellipse class="glint small" cx="312" cy="198" rx="5" ry="3" fill="#bae6fd" opacity=".5"/>
+              </g>
+              <path class="eye-rim" d="M40 150C170 62 372 96 462 246" fill="none" stroke="url(#eyeStroke)" stroke-width="1.4" opacity=".55" filter="url(#softGlow)"/>
+              <path class="eye-rim-blue" d="M40 150C170 62 372 96 462 246" fill="none" stroke="#60a5fa" stroke-width="3.6" opacity=".12" filter="url(#wideGlow)"/>
+            </g>
+
+            <g class="eye eye-right">
+              <path class="eye-glow" d="M960 150C830 62 628 96 538 246C650 292 850 252 960 150Z" fill="url(#eyeStroke)" filter="url(#wideGlow)" opacity=".26"/>
+              <path class="eye-shape" d="M960 150C830 62 628 96 538 246C650 292 850 252 960 150Z" fill="url(#eyeFill)" stroke="url(#eyeStroke)" stroke-width="1.8"/>
+              <g clip-path="url(#eyeClipR)">
+                <ellipse class="iris-halo" cx="712" cy="176" rx="86" ry="98" fill="#7c3aed" opacity=".28" filter="url(#softGlow)"/>
+                <ellipse class="iris" cx="712" cy="176" rx="74" ry="88" fill="url(#irisGrad)" opacity=".97"/>
+                <ellipse class="iris-ring" cx="712" cy="176" rx="74" ry="88" fill="none" stroke="#e9d5ff" stroke-opacity=".20" stroke-width="1.2"/>
+                <ellipse class="iris-blue" cx="712" cy="176" rx="62" ry="76" fill="none" stroke="#60a5fa" stroke-opacity=".16" stroke-width="2"/>
+                <ellipse class="iris-inner" cx="712" cy="176" rx="50" ry="62" fill="none" stroke="#2e0a5e" stroke-opacity=".58" stroke-width="7"/>
+                <ellipse class="pupil" cx="712" cy="176" rx="12" ry="62" fill="url(#pupilGrad)"/>
+                <ellipse class="pupil-core" cx="712" cy="174" rx="5.5" ry="50" fill="#000"/>
+                <ellipse class="glint" cx="692" cy="142" rx="10" ry="5.5" fill="#faf5ff" opacity=".78"/>
+                <ellipse class="glint small" cx="736" cy="198" rx="5" ry="3" fill="#bae6fd" opacity=".5"/>
+              </g>
+              <path class="eye-rim" d="M960 150C830 62 628 96 538 246" fill="none" stroke="url(#eyeStroke)" stroke-width="1.4" opacity=".55" filter="url(#softGlow)"/>
+              <path class="eye-rim-blue" d="M960 150C830 62 628 96 538 246" fill="none" stroke="#60a5fa" stroke-width="3.6" opacity=".12" filter="url(#wideGlow)"/>
+            </g>
+
+            <g id="furLayer"></g>
+          </svg>
+        </div>
+
+        <div class="status" id="status">
+          <span class="status-dot"></span>
+          <span id="statusText">inativo</span>
+        </div>
+
+        <div class="user-bubble" id="userBubble" hidden></div>
+
+        <div class="dock">
+          <div class="mic-zone">
+            <span class="beam left" aria-hidden="true"></span>
+            <button class="mic" id="micBtn" aria-label="Falar com o JOCAST" aria-pressed="false">
+              <span class="mic-ring r1"></span><span class="mic-ring r2"></span>
+              <span class="mic-core">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/>
+                  <path d="M6 11a6 6 0 0 0 12 0M12 17v4m-3.5 0h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </button>
+            <span class="beam right" aria-hidden="true"></span>
+          </div>
+          <div class="text-wrap glass">
+            <input id="textInput" type="text" autocomplete="off" placeholder="Fale ou escreva para o JOCAST…" aria-label="Mensagem para o JOCAST" />
+            <button class="send-btn" id="sendBtn" title="Enviar" aria-label="Enviar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <p class="mic-hint" id="micHint">segure para falar · clique para gravar</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ANÁLISE ============ -->
+    <section class="page" id="page-analysis">
+      <div class="analysis-grid">
+        <div class="analysis-left">
+          <div class="section-head">
+            <h1>Análise</h1>
+            <p>Avaliação sincera de imagens, vídeos, PDFs, documentos, áudios e sites.</p>
+          </div>
+
+          <div class="glass dropzone" id="dropzone" tabindex="0" role="button" aria-label="Enviar arquivo para análise">
+            <input type="file" id="fileInput" hidden accept="image/*,video/*,audio/*,application/pdf,.docx,.txt,.md,.csv,.json,.html" />
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <strong id="dropTitle">Arraste um arquivo ou clique</strong>
+            <span id="dropSub">imagem, vídeo, PDF, áudio, .docx, texto</span>
+          </div>
+
+          <div class="url-row">
+            <input id="siteUrl" type="url" placeholder="…ou cole um link de site" aria-label="URL do site" />
+            <button class="ghost-btn" id="siteBtn">Analisar link</button>
+          </div>
+
+          <textarea id="analysisPrompt" rows="3" placeholder="Pedido específico (opcional): ex. avaliar se está pronto para cliente, focar em copy e conversão…"></textarea>
+
+          <button class="primary-btn" id="analyzeBtn" disabled>Analisar</button>
+
+          <div class="history-block">
+            <div class="panel-head"><h2>Histórico</h2><span class="hint" id="compareHint">selecione 2 para comparar</span></div>
+            <ul class="history-list" id="historyList"></ul>
+            <button class="ghost-btn" id="compareBtn" disabled>Comparar selecionadas</button>
+          </div>
+        </div>
+
+        <div class="analysis-right">
+          <div class="glass result-card" id="resultCard">
+            <div class="result-empty" id="resultEmpty">
+              <div class="result-empty-mark">◠ ◡</div>
+              <p>O resultado da análise aparece aqui, com nota, problemas e veredito.</p>
+            </div>
+            <div id="resultContent" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMERCIAL ============ -->
+    <section class="page" id="page-commercial">
+      <div class="section-head wide">
+        <h1>Comercial</h1>
+        <p>Do achado ao dinheiro recebido — só com dados que você registrou.</p>
+      </div>
+
+      <div class="funnel" id="funnel"></div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="tabs" id="commercialTabs">
+        <button class="tab active" data-tab="leads">Leads</button>
+        <button class="tab" data-tab="proposals">Propostas</button>
+        <button class="tab" data-tab="finance">Financeiro</button>
+        <button class="tab" data-tab="goals">Metas</button>
+        <button class="tab" data-tab="opportunities">Oportunidades</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-leads">
+        <form class="inline-form" id="leadForm">
+          <input name="name" placeholder="Nome do lead *" required />
+          <input name="company" placeholder="Empresa" />
+          <input name="segment" placeholder="Segmento" />
+          <input name="website" placeholder="Site" />
+          <input name="email" placeholder="E-mail" type="email" />
+          <input name="phone" placeholder="Telefone" />
+          <select name="status">
+            <option value="novo">Oportunidade encontrada</option>
+            <option value="interessado">Cliente interessado</option>
+            <option value="proposta">Proposta enviada</option>
+            <option value="venda">Venda confirmada</option>
+            <option value="recebido">Dinheiro recebido</option>
+            <option value="perdido">Perdido</option>
+          </select>
+          <button class="primary-btn small" type="submit">Adicionar lead</button>
+        </form>
+        <div class="table-wrap"><table id="leadTable"></table></div>
+      </div>
+
+      <div class="tab-panel" id="tab-proposals">
+        <form class="inline-form" id="proposalForm">
+          <input name="title" placeholder="Título da proposta *" required />
+          <input name="amount" placeholder="Valor" type="number" step="0.01" min="0" />
+          <select name="status">
+            <option value="rascunho">Rascunho</option>
+            <option value="enviada">Enviada</option>
+            <option value="negociacao">Em negociação</option>
+            <option value="aceita">Aceita</option>
+            <option value="recusada">Recusada</option>
+          </select>
+          <button class="primary-btn small" type="submit">Adicionar proposta</button>
+        </form>
+        <div class="table-wrap"><table id="proposalTable"></table></div>
+      </div>
+
+      <div class="tab-panel" id="tab-finance">
+        <form class="inline-form" id="txForm">
+          <select name="kind"><option value="receita">Receita</option><option value="despesa">Despesa</option></select>
+          <input name="amount" placeholder="Valor *" type="number" step="0.01" min="0.01" required />
+          <input name="description" placeholder="Descrição" />
+          <button class="primary-btn small" type="submit">Lançar</button>
+        </form>
+        <div class="table-wrap"><table id="txTable"></table></div>
+      </div>
+
+      <div class="tab-panel" id="tab-goals">
+        <form class="inline-form" id="goalForm">
+          <input name="title" placeholder="Meta *" required />
+          <input name="metric" placeholder="Métrica (ex. vendas)" required />
+          <input name="target" placeholder="Alvo *" type="number" step="0.01" min="0.01" required />
+          <input name="current" placeholder="Atual" type="number" step="0.01" min="0" value="0" />
+          <input name="unit" placeholder="Unidade (R$, un, %)" />
+          <input name="period" placeholder="Período" />
+          <button class="primary-btn small" type="submit">Adicionar meta</button>
+        </form>
+        <div class="table-wrap"><table id="goalTable"></table></div>
+      </div>
+
+      <div class="tab-panel" id="tab-opportunities">
+        <form class="inline-form" id="oppForm">
+          <input name="title" placeholder="Oportunidade *" required />
+          <input name="summary" placeholder="Resumo" />
+          <select name="status">
+            <option value="ideia">Ideia</option>
+            <option value="validando">Validando</option>
+            <option value="ativa">Ativa</option>
+            <option value="descartada">Descartada</option>
+          </select>
+          <button class="primary-btn small" type="submit">Adicionar</button>
+        </form>
+        <div class="table-wrap"><table id="oppTable"></table></div>
+      </div>
+    </section>
+
+    <!-- ============ NOTAS (OBSIDIAN) ============ -->
+    <section class="page" id="page-notes">
+      <div class="notes-grid">
+        <div class="notes-left">
+          <div class="section-head">
+            <h1>Notas</h1>
+            <p>Seu cofre do Obsidian vira memória de conhecimento do JOCAST.</p>
+          </div>
+
+          <div class="glass vault-card">
+            <div class="vault-row">
+              <span class="dot" id="vaultDot"></span>
+              <strong id="vaultState">verificando…</strong>
+            </div>
+            <div class="vault-path" id="vaultPath">—</div>
+            <div class="vault-row vault-meta">
+              <span id="vaultCount">—</span>
+              <span id="vaultIndexed"></span>
+              <span id="vaultWatch" class="watch-pill" hidden>tempo real</span>
+            </div>
+            <div class="vault-actions">
+              <button class="ghost-btn" id="vaultIndexBtn">Indexar agora</button>
+              <button class="ghost-btn" id="vaultNewBtn">Nova nota</button>
+            </div>
+            <label class="vault-toggle">
+              <input type="checkbox" id="vaultContextToggle" />
+              usar notas como contexto nas respostas
+            </label>
+            <details class="vault-change">
+              <summary>Trocar pasta do cofre</summary>
+              <div class="url-row">
+                <input id="vaultPathInput" placeholder="C:\caminho\do\cofre" />
+                <button class="ghost-btn" id="vaultPathBtn">Usar</button>
+              </div>
+            </details>
+          </div>
+
+          <div class="glass template-card">
+            <div class="panel-head" style="margin-bottom:6px">
+              <h2>Modelos comerciais</h2>
+            </div>
+            <p class="hint" style="margin:0 0 10px">Gera uma nota no cofre com dados reais do lead. Você revisa antes de enviar.</p>
+            <div class="template-row">
+              <select id="templateType" aria-label="Tipo de modelo">
+                <option value="proposta">Proposta</option>
+                <option value="followup">Follow-up</option>
+                <option value="posvenda">Pós-venda</option>
+              </select>
+              <select id="templateLead" aria-label="Lead">
+                <option value="">Sem lead</option>
+              </select>
+            </div>
+            <input id="templateNotes" placeholder="Escopo, prazo ou observação (opcional)" />
+            <button class="ghost-btn" id="templateBtn" type="button">Gerar nota</button>
+          </div>
+
+          <div class="url-row">
+            <input id="vaultSearchInput" type="search" placeholder="Buscar no cofre…" />
+            <button class="ghost-btn" id="vaultSearchBtn">Buscar</button>
+          </div>
+          <ul class="note-results" id="noteResults"></ul>
+        </div>
+
+        <div class="glass note-preview" id="notePreview">
+          <div class="result-empty">
+            <div class="result-empty-mark">◠ ◡</div>
+            <p>Escolha uma nota para ler. As notas relevantes também entram como contexto nas conversas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal de nova nota -->
+  <dialog id="noteModal" class="modal">
+    <form method="dialog" class="modal-body" id="noteForm">
+      <h2>Nova nota no Obsidian</h2>
+      <label>Título<input name="title" required placeholder="ex. Reunião com cliente X" /></label>
+      <div class="two">
+        <label>Pasta<input name="folder" value="JOCAST" /></label>
+        <label>Tags<input name="tags" placeholder="cliente, proposta" /></label>
+      </div>
+      <label>Conteúdo<textarea name="content" rows="8" required placeholder="Escreva a nota…"></textarea></label>
+      <div class="modal-actions">
+        <button class="ghost-btn" value="cancel">Cancelar</button>
+        <button class="primary-btn" value="save">Salvar nota</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal de chaves -->
+  <dialog id="keysModal" class="modal">
+    <form method="dialog" class="modal-body" id="keysForm">
+      <h2>Chaves de API</h2>
+      <p class="hint">As chaves ficam apenas em <code>.env</code> no seu computador. Nunca vão para o navegador nem para o repositório.</p>
+      <label>Gemini (Google AI Studio — gratuito)
+        <input name="GEMINI_API_KEY" placeholder="AIza…" autocomplete="off" />
+      </label>
+      <label>Groq (opcional — modelos rápidos)
+        <input name="GROQ_API_KEY" placeholder="gsk_…" autocomplete="off" />
+      </label>
+      <label>OpenRouter (opcional — fallback)
+        <input name="OPENROUTER_API_KEY" placeholder="sk-or-…" autocomplete="off" />
+      </label>
+      <div class="modal-actions">
+        <button class="ghost-btn" value="cancel">Fechar</button>
+        <button class="primary-btn" value="save" id="saveKeys">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal de memória -->
+  <dialog id="memoryModal" class="modal">
+    <div class="modal-body">
+      <h2>Memória de longo prazo</h2>
+      <p class="hint">O que fica aqui é lembrado em todas as conversas. Memória não treina modelo: é contexto consultado a cada resposta.</p>
+      <form id="memoryForm" class="memory-form">
+        <div class="two">
+          <label>Tipo
+            <select name="kind">
+              <option value="fato">Fato</option>
+              <option value="preferencia">Preferência</option>
+              <option value="regra">Regra</option>
+              <option value="projeto">Projeto</option>
+              <option value="cliente">Cliente</option>
+              <option value="meta">Meta</option>
+              <option value="erro">Erro aprendido</option>
+            </select>
+          </label>
+          <label>Importância
+            <select name="importance">
+              <option value="3">3 — normal</option>
+              <option value="4">4 — alta</option>
+              <option value="5">5 — crítica</option>
+            </select>
+          </label>
+        </div>
+        <label>Chave<input name="key" required placeholder="ex. estilo de resposta" /></label>
+        <label>Valor<input name="value" required placeholder="ex. prefere respostas curtas e diretas" /></label>
+        <button class="primary-btn small" type="submit">Salvar memória</button>
+      </form>
+      <div class="panel-head" style="margin-top:6px"><h2>Memórias</h2><span class="hint" id="memoryCount"></span></div>
+      <ul class="memory-list" id="memoryList"></ul>
+      <div class="modal-actions"><button class="ghost-btn" id="closeMemory">Fechar</button></div>
+    </div>
+  </dialog>
+
+  <!-- Modal de perfil do negócio -->
+  <dialog id="profileModal" class="modal">
+    <form method="dialog" class="modal-body" id="profileForm">
+      <h2>Perfil do negócio</h2>
+      <p class="hint">Isso calibra a persona: o JOCAST passa a falar como parceiro do seu negócio, não como assistente genérico.</p>
+      <div class="two">
+        <label>Como te chamar<input name="name" placeholder="ex. Victor" /></label>
+        <label>Região de atuação<input name="region" placeholder="ex. Campinas e região" /></label>
+      </div>
+      <label>O que você faz<input name="business" placeholder="ex. design de identidade visual para pequenos negócios" /></label>
+      <label>Oferta principal<input name="offer" placeholder="ex. pacote de identidade visual + manual de marca" /></label>
+      <label>Público-alvo<input name="audience" placeholder="ex. clínicas, restaurantes e lojas de bairro" /></label>
+      <label>Diferencial<input name="differentiator" placeholder="ex. entrega em 7 dias com duas rodadas de ajuste" /></label>
+      <label>Metas reais<input name="goals" placeholder="ex. fechar 3 clientes por mês, média de R$ 2.500" /></label>
+      <label>Tom de voz
+        <select name="tone">
+          <option value="">Padrão (direto e sincero)</option>
+          <option value="direto">Direto e objetivo</option>
+          <option value="consultivo">Consultivo e didático</option>
+          <option value="provocador">Provocador e ambicioso</option>
+          <option value="calmo">Calmo e cuidadoso</option>
+        </select>
+      </label>
+      <label>Contexto livre<textarea name="notes" rows="3" placeholder="Restrições, preferências, o que evitar…"></textarea></label>
+      <div class="modal-actions">
+        <button class="ghost-btn" value="cancel">Cancelar</button>
+        <button class="primary-btn" value="save" id="saveProfile">Salvar perfil</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal de meta rápida -->
+  <dialog id="goalModal" class="modal">
+    <form method="dialog" class="modal-body" id="quickGoalForm">
+      <h2>Nova meta</h2>
+      <label>Título<input name="title" required placeholder="ex. Fechar 3 clientes" /></label>
+      <label>Métrica<input name="metric" required placeholder="ex. vendas" /></label>
+      <div class="two">
+        <label>Alvo<input name="target" type="number" step="0.01" min="0.01" required /></label>
+        <label>Atual<input name="current" type="number" step="0.01" min="0" value="0" /></label>
+      </div>
+      <div class="two">
+        <label>Unidade<input name="unit" placeholder="R$ / un" /></label>
+        <label>Período<input name="period" placeholder="mês / trimestre" /></label>
+      </div>
+      <div class="modal-actions">
+        <button class="ghost-btn" value="cancel">Cancelar</button>
+        <button class="primary-btn" value="save">Criar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
