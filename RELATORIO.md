@@ -276,3 +276,12 @@ Nenhuma instalação nova, nenhum serviço pago, nenhuma cobrança.
 - **O que ficou fora:** `.env`, `data/`, banco, uploads, áudios, logs e screenshots de layout — todos no `.gitignore`.
 - **Verificação de segredos:** busca no índice do git por padrões de chave (`AIza…`, `gsk_…`, `sk-or-v1-…`) não encontrou nenhuma chave real.
 - **Identidade do commit:** `cas7even <cas7even@users.noreply.github.com>` (local a este repositório).
+
+---
+
+## 13. Estado entregue
+
+- O app abre limpo: nenhuma conversa, análise, lead, meta ou lançamento de teste ficou no banco. O cofre tem apenas a sua nota `Bem-vindo.md`.
+- Os artefatos usados nas validações (conversas de teste, imagens de teste, nota temporária "Padaria Aurora") foram removidos após a comprovação.
+- O servidor está rodando em `http://127.0.0.1:3210` com a chave Gemini do `.env` validada (conversa, visão e transcrição reais).
+- Próximo passo prático: preencher o **perfil do negócio** (ícone de usuário) com dados reais; sem isso, a persona responde de forma genérica e não inventa o seu contexto.
